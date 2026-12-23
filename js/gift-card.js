@@ -174,6 +174,20 @@
     document.getElementById(id).addEventListener('input', updateNextEnabled);
   });
 
+  // La tarjeta impresa en el centro solo admite un mensaje corto.
+  var MAX_MESSAGE_WORDS = 8;
+  var messageInput = document.getElementById('gift-message');
+  function updateMessageCount(){
+    var words = messageInput.value.match(/\S+/g) || [];
+    if(words.length > MAX_MESSAGE_WORDS){
+      messageInput.value = messageInput.value.match(new RegExp('^\\s*(?:\\S+\\s+){' + (MAX_MESSAGE_WORDS - 1) + '}\\S+'))[0] + ' '; // el espacio evita que lo siguiente se pegue a la última palabra
+      words = words.slice(0, MAX_MESSAGE_WORDS);
+    }
+    document.getElementById('gift-message-count').textContent = words.length;
+  }
+  messageInput.addEventListener('input', updateMessageCount);
+  updateMessageCount();
+
   function renderSummary(){
     var lang = App.currentLang();
     var euros = (giftAnswers.amountCents/100).toFixed(2).replace('.00','');
