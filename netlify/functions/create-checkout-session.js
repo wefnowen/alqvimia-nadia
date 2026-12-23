@@ -25,8 +25,8 @@ exports.handler = async function (event) {
   var buyerName = String(data.buyerName || '').trim().slice(0, 200);
   var buyerEmail = String(data.buyerEmail || '').trim().slice(0, 200);
   var recipientName = String(data.recipientName || '').trim().slice(0, 200);
-  // Máximo 8 palabras y 70 caracteres para que quepa en la tarjeta impresa.
-  var message = String(data.message || '').trim().split(/\s+/).slice(0, 8).join(' ').slice(0, 70);
+  // Máximo 3 palabras y 70 caracteres para que quepa en la tarjeta impresa.
+  var message = String(data.message || '').trim().split(/\s+/).slice(0, 3).join(' ').slice(0, 70);
 
   if (!amountCents || amountCents < 2000 || amountCents > 100000) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Importe no válido (mínimo 20€, máximo 1000€)' }) };

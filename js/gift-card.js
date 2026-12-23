@@ -175,7 +175,7 @@
   });
 
   // La tarjeta impresa en el centro solo admite un mensaje corto.
-  var MAX_MESSAGE_WORDS = 8;
+  var MAX_MESSAGE_WORDS = 3;
   var messageInput = document.getElementById('gift-message');
   function updateMessageCount(){
     var words = messageInput.value.match(/\S+/g) || [];
