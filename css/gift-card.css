@@ -53,6 +53,8 @@
 
 @media print{
   @page{size:A4 landscape;margin:16mm}
+  /* una sola página: lo oculto seguiría ocupando alto y repetiría la tarjeta */
+  html, body{height:100%;overflow:hidden;margin:0;padding:0}
   body *{visibility:hidden}
   .gift-card-render, .gift-card-render *{visibility:visible}
   .gift-card-render{position:fixed;inset:16mm;margin:0;box-shadow:none;width:auto;max-width:none;height:auto;min-height:0}
